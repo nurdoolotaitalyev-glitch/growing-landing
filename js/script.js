@@ -390,9 +390,9 @@ for (const skill of developer.skills) {
 
 // ----- Массив услуг (лаб. 9) -----
 developer.services = [
-    {icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой."},
-    {icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера."},
-    {icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript."}
+    {icon: "◈", value: "landing", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой."},
+    {icon: "▦", value: "responsive", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера."},
+    {icon: "⌘", value: "interactive", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript."}
 ];
 console.log("Первая услуга:", developer.services[0].title);
 console.log("Услуг в массиве:", developer.services.length);
@@ -400,6 +400,7 @@ console.log("Услуг в массиве:", developer.services.length);
 // Четвёртая услуга добавляется один раз, до вывода на страницу
 developer.services.push({
     icon: "⚙",
+    value: "webapp",
     title: "Веб-приложения",
     description: "Разработка интерактивных веб-приложений."
 });
@@ -545,10 +546,18 @@ function createServiceCard(service, index) {
     arrow.classList.add("card-arrow");
     arrow.textContent = "↗";
 
+    // Лаб. 13, задание 14: кнопка «Заказать»; значение услуги хранится в data-service
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.classList.add("service-order");
+    orderButton.dataset.service = service.value;
+    orderButton.textContent = "Заказать";
+
     card.appendChild(icon);
     card.appendChild(number);
     card.appendChild(title);
     card.appendChild(description);
+    card.appendChild(orderButton);
     card.appendChild(arrow);
     return card;
 }
@@ -1031,6 +1040,19 @@ if (contactForm !== null) {
         if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
         if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
         phoneInput.value = result;
+    }
+
+    // Задание 14: «Заказать» в карточке услуги -> выбираем услугу, скроллим к форме, фокус на имя
+    const servicesList = document.querySelector("#services-list");
+    if (servicesList !== null) {
+        servicesList.addEventListener("click", event => {
+            const button = event.target.closest(".service-order");
+            if (button === null) return;
+            serviceSelect.value = button.dataset.service;   // совпадает с option.value
+            validateService();
+            contactForm.scrollIntoView({behavior: "smooth", block: "start"});
+            nameInput.focus({preventScroll: true});
+        });
     }
 
     // Очистка стилей и ошибок после успешной отправки

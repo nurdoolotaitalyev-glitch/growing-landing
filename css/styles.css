@@ -1878,3 +1878,11 @@ body.dark .search-box input { background: #1d1f36; color: var(--ink); border-col
 .form-feedback { min-height: 1.2rem; font-size: .9rem; margin: 0; }
 .form-feedback.success { color: #7be8b4 !important; font-weight: 700; }
 .form-feedback.error { color: #ffaaaa !important; font-weight: 700; }
+
+/* ===== Лаб. 13: кнопка «Заказать» в карточках услуг ===== */
+.service-card { padding-bottom: 4.5rem; }
+.service-order { position: absolute; left: 2rem; bottom: 1.3rem; border: 1px solid var(--accent); border-radius: 999px; padding: .5rem 1.1rem; background: transparent; color: var(--accent); font-weight: 700; font-size: .85rem; }
+.service-order:hover, .service-order:focus-visible { background: var(--accent); color: #fff; }
+body.dark .service-order { color: #cfc4ff; border-color: #7455e8; }
+body.dark .service-order:hover { color: #fff; }
+.contact-form { scroll-margin-top: 6rem; }
