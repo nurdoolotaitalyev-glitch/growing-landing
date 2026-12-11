@@ -8,7 +8,8 @@
 //   Часть 3. Функции (лаб. 10)
 //   Часть 4. Тёмная тема — обе страницы (лаб. 11)
 //   Часть 5. FAQ-аккордеон и слайдер отзывов (лаб. 11)
-//   Часть 6. Динамическое портфолио (лаб. 12)
+//   Часть 6. Динамическое портфолио + поиск (лаб. 12–13)
+//   Часть 7. Форма обратной связи, RegExp, валидация, маска (лаб. 13)
 
 // Безопасная запись текста: если элемента нет на странице, ничего не делаем.
 function setText(selector, value) {
@@ -740,7 +741,9 @@ const showMoreButton = document.querySelector("#show-more");
 const techSelect = document.querySelector("#tech");
 const sortSelect = document.querySelector("#sort");
 const categoryButtons = document.querySelectorAll(".category");
-const state = {category: "all", technology: "all", sortBy: "default", limit: 4};
+const searchInput = document.querySelector("#project-search");
+const searchClear = document.querySelector("#search-clear");
+const state = {query: "", category: "all", technology: "all", sortBy: "default", limit: 4};
 let limit = 4;
 
 function createProjectCard(project) {
@@ -793,6 +796,17 @@ function renderProjects(items, displayLimit = 4) {
     items.slice(0, displayLimit).forEach(project => projectsList.appendChild(createProjectCard(project)));
 }
 
+// Лаб. 13, задания 3–4: поиск по title, description и technologies (без учёта регистра).
+// filter() возвращает новый массив, исходный projects не меняется.
+function searchProjects(items, query = "") {
+    const text = query.trim().toLowerCase();
+    return items.filter(project =>
+        project.title.toLowerCase().includes(text) ||
+        project.description.toLowerCase().includes(text) ||
+        project.technologies.some(tech => tech.toLowerCase().includes(text))
+    );
+}
+
 function filterProjects(items, category = "all") {
     return category === "all" ? [...items] : items.filter(project => project.category === category);
 }
@@ -821,7 +835,8 @@ function updateEmptyState(items) {
 
 function updateProjects() {
     state.limit = limit;
-    const byCategory = filterProjects(projects, state.category);
+    const bySearch = searchProjects(projects, state.query);
+    const byCategory = filterProjects(bySearch, state.category);
     const byTechnology = filterByTechnology(byCategory, state.technology);
     const sorted = sortProjects(byTechnology, state.sortBy);
     renderProjects(sorted, limit);
@@ -850,6 +865,19 @@ if (projectsList !== null) {
         state.sortBy = sortSelect.value;
         limit = 4;
         updateProjects();
+    });
+    // Лаб. 13, задания 2 и 5: поле поиска и кнопка очистки
+    searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        limit = 4;
+        updateProjects();
+    });
+    searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        state.query = "";
+        limit = 4;
+        updateProjects();
+        searchInput.focus();
     });
     showMoreButton.addEventListener("click", showMore);
     updateProjects();

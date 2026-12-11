@@ -108,7 +108,16 @@
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Избранные <em>проекты.</em></h2></div>
-            <p class="section-intro">12 учебных работ. Выберите категорию и технологию, чтобы посмотреть портфолио.</p></div>
+            <p class="section-intro">12 учебных работ. Введите запрос, выберите категорию и технологию — фильтры работают вместе.</p></div>
+        <div class="search-row">
+            <div class="search-field">
+                <label for="project-search">Поиск по названию, описанию и технологиям</label>
+                <div class="search-box">
+                    <input type="search" id="project-search" placeholder="Например: React или лендинг" autocomplete="off">
+                    <button type="button" class="button button-outline" id="search-clear">Очистить</button>
+                </div>
+            </div>
+        </div>
         <div class="portfolio-controls" aria-label="Фильтры проектов">
             <div class="portfolio-filters" id="project-filters">
                 <button type="button" class="category active" data-category="all">Все</button>
@@ -123,7 +132,7 @@
         </div>
         <p class="projects-count" id="count" aria-live="polite"></p>
         <div class="projects-grid" id="projects-list"></div>
-        <div class="portfolio-actions"><p id="empty-state" class="empty-state hidden" role="status">По выбранным условиям проектов нет. Попробуйте изменить фильтры.</p><button type="button" class="button button-outline" id="show-more">Показать ещё</button></div>
+        <div class="portfolio-actions"><p id="empty-state" class="empty-state hidden" role="status">По выбранным условиям проектов нет. Измените запрос или фильтры.</p><button type="button" class="button button-outline" id="show-more">Показать ещё</button></div>
     </section>
 
     <section class="section section-soft" id="statistics">
