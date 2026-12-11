@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обо мне — страница профиля в учебном проекте Growing Landing">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle"
+               aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="is-active" href="about.html" aria-current="page">Обо мне</a><a href="index.html#services">Услуги</a><a href="index.html#projects">Проекты</a><a href="index.html#contact">Контакты</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle"
+                aria-label="Переключить на тёмную тему" aria-pressed="false">☾
+        </button>
+        <a class="header-cta" href="index.html#contact">Обсудить проект <span>↗</span></a>
+    </div>
+</header>
+
+<main>
+    <!-- Задание 1: профиль. Все тексты ниже — заглушки, их заменяет JavaScript. -->
+    <section class="section container profile-hero" aria-labelledby="profile-name">
+        <div class="profile-copy">
+            <a class="back-link" href="index.html">← На главную</a>
+            <p class="section-label">Обо мне</p>
+            <h1 id="profile-name">Моё имя</h1>
+            <p class="profile-role" id="profile-profession">Моя профессия</p>
+            <p class="profile-city"><span aria-hidden="true">📍</span> <span id="profile-city">Мой город</span></p>
+            <p class="profile-description" id="profile-description">Краткое описание</p>
+        </div>
+        <aside class="profile-card" aria-label="Карточка профиля">
+            <div class="profile-avatar" aria-hidden="true">✳</div>
+            <dl class="profile-facts">
+                <div><dt>Возраст</dt><dd id="profile-age">—</dd></div>
+                <div><dt>Студент</dt><dd id="profile-status">—</dd></div>
+                <div><dt>Проект</dt><dd id="profile-project">—</dd></div>
+            </dl>
+        </aside>
+    </section>
+
+    <!-- Задание 2: статистика и вычисления -->
+    <section class="section section-soft" id="statistics">
+        <div class="container">
+            <div class="section-heading">
+                <div><p class="section-label">02 / Моя статистика</p>
+                    <h2>Мой путь <em>в цифрах.</em></h2></div>
+                <p class="section-intro">Все числа ниже считает JavaScript. В HTML их нет — только пустые заглушки.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><strong id="stat-completed">—</strong><span>Завершено проектов</span></div>
+                <div class="stat-card"><strong id="stat-new">—</strong><span>Новых проектов</span></div>
+                <div class="stat-card"><strong id="stat-total">—</strong><span>Всего проектов</span></div>
+                <div class="stat-card"><strong id="stat-hours">—</strong><span>Часов практики</span></div>
+                <div class="stat-card"><strong id="stat-average">—</strong><span>Проектов в месяц</span></div>
+                <div class="stat-card"><strong id="stat-remaining">—</strong><span>До цели осталось</span></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Счётчик лекций</h3>
+                    <p>Операторы присваивания шаг за шагом на одной переменной <code>let</code>.</p>
+                    <ul class="info-list">
+                        <li><span>Начальное значение (=)</span><strong id="step-assign">—</strong></li>
+                        <li><span>После += 2</span><strong id="step-plus">—</strong></li>
+                        <li><span>После -= 1</span><strong id="step-minus">—</strong></li>
+                        <li><span>После ++</span><strong id="step-inc">—</strong></li>
+                        <li><span>После --</span><strong id="step-dec">—</strong></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Остаток и преобразования</h3>
+                    <p>Оператор <code>%</code>, а также функции <code>Number()</code> и <code>String()</code>.</p>
+                    <ul class="info-list">
+                        <li><span>Проектов в последней строке сетки</span><strong id="calc-remainder">—</strong></li>
+                        <li><span>Number("6") + 3</span><strong id="calc-number">—</strong></li>
+                        <li><span>String(месяцев) + " мес."</span><strong id="calc-string">—</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Задание 3: строки и динамический текст -->
+    <section class="section container" id="strings">
+        <div class="section-heading">
+            <div><p class="section-label">03 / Строки</p>
+                <h2>Текст из <em>переменных.</em></h2></div>
+            <p class="section-intro">Два предложения собраны по-разному: сложением строк и шаблонной строкой.</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Конкатенация (+)</h3>
+                <p class="text-result" id="text-concat">Здесь появится первое предложение</p>
+            </div>
+            <div class="info-card">
+                <h3>Шаблонная строка</h3>
+                <p class="text-result" id="text-template">Здесь появится второе предложение</p>
+            </div>
+        </div>
+        <div class="pill-row">
+            <span>Длина имени: <b id="str-length">—</b></span>
+            <span>Проект: <b id="str-project">—</b></span>
+            <span>Профессия: <b id="str-profession">—</b></span>
+        </div>
+    </section>
+
+    <!-- Задание 4: проверка типов и диагностика -->
+    <section class="section section-soft" id="diagnostics">
+        <div class="container">
+            <div class="section-heading">
+                <div><p class="section-label">04 / Диагностика</p>
+                    <h2>Проверка <em>типов.</em></h2></div>
+                <p class="section-intro">Те же результаты, что и в консоли браузера (F12 → Console).</p>
+            </div>
+            <div class="table-wrap">
+                <table class="diag-table">
+                    <thead>
+                    <tr><th>Выражение</th><th>Результат</th><th>Что это значит</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td><code>typeof</code> имени</td><td class="diag-result" id="diag-type-name">—</td><td>Текст — тип string</td></tr>
+                    <tr><td><code>typeof</code> возраста</td><td class="diag-result" id="diag-type-age">—</td><td>Число — тип number</td></tr>
+                    <tr><td><code>typeof</code> статуса</td><td class="diag-result" id="diag-type-status">—</td><td>Да/нет — тип boolean</td></tr>
+                    <tr><td><code>"5" + 2</code></td><td class="diag-result" id="diag-concat">—</td><td>Строки склеиваются, а не складываются</td></tr>
+                    <tr><td><code>Number("5") + 2</code></td><td class="diag-result" id="diag-sum">—</td><td>Сначала строка стала числом, потом сложение</td></tr>
+                    <tr><td><code>Number("Привет")</code></td><td class="diag-result" id="diag-nan">—</td><td>NaN — преобразование в число не удалось</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Условия и ветвления: if / else if, &&, ||, !, switch, тернарный оператор -->
+    <section class="section container" id="conditions">
+        <div class="section-heading">
+            <div><p class="section-label">05 / Условия</p>
+                <h2>Решения <em>в коде.</em></h2></div>
+            <p class="section-intro">Измените значения в полях — JavaScript заново проверит условия и обновит результат.</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Статус разработчика</h3>
+                <p>Цепочка <code>if / else if / else</code> по количеству проектов.</p>
+                <label class="field" for="projectsInput">Количество проектов
+                    <input id="projectsInput" type="number" min="0" value="5"></label>
+                <p class="result-line">Ваш уровень: <strong id="developerStatus">—</strong></p>
+            </div>
+            <div class="info-card">
+                <h3>Проверка возраста</h3>
+                <p>Условие <code>if / else</code> и оператор сравнения <code>&gt;=</code>.</p>
+                <label class="field" for="ageInput">Ваш возраст
+                    <input id="ageInput" type="number" min="0" value="20"></label>
+                <p class="result-line">Возраст: <strong id="ageStatus">—</strong></p>
+            </div>
+            <div class="info-card">
+                <h3>Категория проекта</h3>
+                <p>Выбор варианта через <code>switch</code>.</p>
+                <label class="field" for="projectType">Выберите категорию
+                    <select id="projectType">
+                        <option value="web" selected>Веб-сайт</option>
+                        <option value="mobile">Мобильное приложение</option>
+                        <option value="game">Игра</option>
+                        <option value="other">Другая категория</option>
+                    </select></label>
+                <p class="result-line">Категория: <strong id="categoryTitle">—</strong></p>
+                <p class="result-note" id="projectCategory">—</p>
+            </div>
+            <div class="info-card">
+                <h3>Расчёт стоимости</h3>
+                <p>Логические операторы <code>&amp;&amp;</code>, <code>||</code>, <code>!</code> и скидка 20% для студентов.</p>
+                <label class="field" for="basePrice">Базовая стоимость (сом)
+                    <input id="basePrice" type="number" min="0" value="10000"></label>
+                <label class="field" for="userRole">Статус пользователя
+                    <select id="userRole">
+                        <option value="student" selected>Студент</option>
+                        <option value="teacher">Преподаватель</option>
+                        <option value="blocked">Студент (заблокирован)</option>
+                    </select></label>
+                <p class="result-line">Доступ: <strong id="accessStatus">—</strong></p>
+                <p class="result-line">Итоговая стоимость: <strong id="finalPrice">—</strong>
+                    <span class="badge-pill" id="discountBadge">—</span></p>
+            </div>
+        </div>
+
+        <article class="summary-card" aria-label="Информационная карточка разработчика">
+            <h3>Информационная карточка разработчика</h3>
+            <dl class="summary-facts">
+                <div><dt>Имя</dt><dd id="cardName">—</dd></div>
+                <div><dt>Уровень</dt><dd id="cardStatus">—</dd></div>
+                <div><dt>Возрастная категория</dt><dd id="cardAge">—</dd></div>
+                <div><dt>Категория проекта</dt><dd id="cardCategory">—</dd></div>
+                <div><dt>Стоимость</dt><dd id="cardPrice">—</dd></div>
+                <div><dt>Доступ к проектам</dt><dd id="cardAccess">—</dd></div>
+                <div><dt>Статус проекта</dt><dd id="cardProject">—</dd></div>
+            </dl>
+            <blockquote id="quoteText"></blockquote>
+        </article>
+    </section>
+
+    <section class="section container back-section">
+        <div class="greeting-card">
+            <div><p class="section-label">Дальше</p>
+                <h2>Вернёмся на <em>главную.</em></h2>
+                <p>Здесь собраны данные профиля, статистика, строки, диагностика типов и условия.</p></div>
+            <div><a class="button button-primary" href="index.html">← На главную страницу</a></div>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+    </div>
+</footer>
+</body>
+</html>
