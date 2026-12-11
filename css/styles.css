@@ -1863,3 +1863,18 @@ body.dark .skill-badge { border-color: #4a4380 }
 .search-box .button { padding: .8rem 1.2rem; }
 @media (max-width: 700px) { .search-box { flex-direction: column; align-items: stretch; } .search-box input { max-width: none; } }
 body.dark .search-box input { background: #1d1f36; color: var(--ink); border-color: #4a4380; }
+
+/* ===== Лаб. 13: форма обратной связи ===== */
+.contact-form select { border: 1px solid #57546e; border-radius: .7rem; padding: 1rem; background: #302e49; color: white; outline: none; }
+.contact-form select:focus-visible { outline: 2px solid #b6a3ff; outline-offset: 2px; }
+.contact-form textarea { resize: vertical; }
+.contact-form input.invalid, .contact-form select.invalid, .contact-form textarea.invalid { border-color: #ff7a7a; box-shadow: 0 0 0 2px #ff7a7a33; }
+.contact-form input.valid, .contact-form select.valid, .contact-form textarea.valid { border-color: #5fd7a0; box-shadow: 0 0 0 2px #5fd7a033; }
+.field-error:not(:empty)::before { content: "⚠ "; }
+.field-meta { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.char-counter { color: #9996b0; font-size: .78rem; white-space: nowrap; }
+.contact-form .checkbox-label { display: flex; gap: .7rem; align-items: flex-start; font-weight: 500; font-size: .85rem; line-height: 1.5; }
+.contact-form .checkbox-label input { width: 1.15rem; height: 1.15rem; margin-top: .15rem; padding: 0; accent-color: #7455e8; flex: none; }
+.form-feedback { min-height: 1.2rem; font-size: .9rem; margin: 0; }
+.form-feedback.success { color: #7be8b4 !important; font-weight: 700; }
+.form-feedback.error { color: #ffaaaa !important; font-weight: 700; }

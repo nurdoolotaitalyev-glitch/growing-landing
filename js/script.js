@@ -918,3 +918,22 @@ if (visitorNameInput !== null && greetButton !== null && greetingMessage !== nul
 
     updateGreetButton();
 }
+
+// =========================================================
+// ЧАСТЬ 7. Форма обратной связи (лаб. 13) — index.html
+// =========================================================
+
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm !== null) {
+    const feedback = document.querySelector("#form-feedback");
+
+    // Задание 7: один обработчик submit. Дальше он дополняется валидацией (задание 13).
+    contactForm.addEventListener("submit", event => {
+        event.preventDefault();                       // страница не перезагружается
+        const formData = new FormData(contactForm);  // ключи = атрибуты name
+        const data = Object.fromEntries(formData);
+        console.log("Данные формы:", data);
+        feedback.textContent = "Данные получены (см. консоль).";
+    });
+}
