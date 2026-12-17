@@ -1875,9 +1875,6 @@ body.dark .search-box input { background: #1d1f36; color: var(--ink); border-col
 .char-counter { color: #9996b0; font-size: .78rem; white-space: nowrap; }
 .contact-form .checkbox-label { display: flex; gap: .7rem; align-items: flex-start; font-weight: 500; font-size: .85rem; line-height: 1.5; }
 .contact-form .checkbox-label input { width: 1.15rem; height: 1.15rem; margin-top: .15rem; padding: 0; accent-color: #7455e8; flex: none; }
-.form-feedback { min-height: 1.2rem; font-size: .9rem; margin: 0; }
-.form-feedback.success { color: #7be8b4 !important; font-weight: 700; }
-.form-feedback.error { color: #ffaaaa !important; font-weight: 700; }
 
 /* ===== Лаб. 13: кнопка «Заказать» в карточках услуг ===== */
 .service-card { padding-bottom: 4.5rem; }
@@ -1886,3 +1883,20 @@ body.dark .search-box input { background: #1d1f36; color: var(--ink); border-col
 body.dark .service-order { color: #cfc4ff; border-color: #7455e8; }
 body.dark .service-order:hover { color: #fff; }
 .contact-form { scroll-margin-top: 6rem; }
+
+/* ===== Лаб. 14: избранное и состояния формы ===== */
+[hidden] { display: none !important; }
+.project-card { position: relative; }
+.favorite-button { position: absolute; top: .75rem; right: .75rem; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: #fff; color: #7455e8; font-size: 1.4rem; line-height: 1; box-shadow: 0 .4rem 1rem #28204430; }
+.favorite-button[aria-pressed="true"] { background: #7455e8; color: #fff; }
+.favorites-toggle { border: 1px solid var(--border); border-radius: 999px; padding: .55rem 1rem; background: var(--white); color: var(--ink); font: inherit; font-weight: 700; }
+.favorites-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+body.dark .favorites-toggle[aria-pressed="false"] { background: #1d1f36; }
+.favorite-button:focus-visible, .favorites-toggle:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+
+#form-status { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: .7rem; background: #fff; font-weight: 700; font-size: .9rem; }
+.spinner { display: inline-block; flex: none; width: 16px; height: 16px; border: 3px solid #c7d2fe; border-top-color: #7c3aed; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#form-status.loading { color: #6d28d9; }
+#form-status.success { color: #15803d; }
+#form-status.error { color: #b91c1c; }
