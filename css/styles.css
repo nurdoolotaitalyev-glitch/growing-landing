@@ -1900,3 +1900,47 @@ body.dark .favorites-toggle[aria-pressed="false"] { background: #1d1f36; }
 #form-status.loading { color: #6d28d9; }
 #form-status.success { color: #15803d; }
 #form-status.error { color: #b91c1c; }
+
+/* ===== Лаб. 15: состояния загрузки разделов и кнопка «Повторить» ===== */
+.content-state { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.content-status { margin: 1rem 0 0; padding: .8rem 1.1rem; border-radius: .7rem; border: 1px solid var(--border); background: var(--white); font-weight: 700; text-align: center; }
+.content-status.loading { color: #6d28d9; }
+.content-status.error { color: #b91c1c; border-color: #fca5a5; }
+.content-status.empty { color: var(--muted); }
+.content-status.loading::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: .6rem; vertical-align: -2px; border: 3px solid #c7d2fe; border-top-color: #7c3aed; border-radius: 50%; animation: spin 1s linear infinite; }
+body.dark .content-status.loading { color: #c4b5fd; }
+body.dark .content-status.error { color: #fca5a5; border-color: #7f1d1d; }
+.retry-button { margin-bottom: 1rem; }
+
+/* ===== Лаб. 15: раздел Blog ===== */
+.blog-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.blog-controls .search-field { flex: 1 1 18rem; }
+.blog-controls .search-field label { display: block; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
+.blog-controls input[type="search"] { width: 100%; border: 1px solid var(--border); border-radius: .65rem; padding: .8rem 1rem; background: var(--white); color: var(--ink); font: inherit; }
+.blog-author-filter { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .9rem; }
+.blog-author-filter select { border: 1px solid var(--border); border-radius: .65rem; padding: .65rem .8rem; background: var(--white); color: var(--ink); font: inherit; max-width: 14rem; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
+.blog-card { display: flex; flex-direction: column; gap: .6rem; padding: 1.3rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); min-width: 0; }
+.blog-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; text-transform: capitalize; overflow-wrap: anywhere; }
+.blog-card p { margin: 0; }
+.blog-body { color: var(--muted); line-height: 1.65; font-size: .9rem; overflow-wrap: anywhere; }
+.blog-author { color: var(--accent); font-weight: 700; font-size: .85rem; }
+.blog-toggle { align-self: flex-start; padding: .55rem 1rem; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent-dark); font: inherit; font-weight: 700; font-size: .85rem; }
+.blog-toggle:hover, .blog-toggle[aria-expanded="true"] { background: var(--accent); color: #fff; }
+.blog-comments { margin-top: .4rem; padding-top: .8rem; border-top: 1px dashed var(--border); }
+.blog-comments .content-status { margin: 0 0 .5rem; padding: .5rem .7rem; font-size: .85rem; }
+.blog-comments .retry-button { margin: 0 0 .5rem; padding: .5rem 1rem; }
+.comment-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.comment-list li { padding: .7rem .8rem; border-radius: .7rem; background: var(--soft); font-size: .82rem; }
+.comment-list strong { display: block; margin-bottom: .25rem; text-transform: capitalize; overflow-wrap: anywhere; }
+.comment-list p { color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.blog-toggle:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+body.dark .blog-toggle { color: #cfc4ff; }
+body.dark .blog-toggle:hover, body.dark .blog-toggle[aria-expanded="true"] { color: #fff; }
+body.dark .blog-controls input[type="search"], body.dark .blog-author-filter select { background: #1d1f36; }
+.demo-output { padding: 1rem; border-radius: .7rem; background: var(--soft); border: 1px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 6rem; font-size: .85rem; }
+@media (max-width: 64rem) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .blog-grid { grid-template-columns: 1fr; } .blog-author-filter { width: 100%; justify-content: space-between; } .blog-author-filter select { flex: 1; max-width: 65%; } }
+
+/* Лаб. 15: декоративные круги в hero выходили за экран на планшете — теперь они не шире колонки */
+.visual-orbit { max-width: 100%; aspect-ratio: 1; height: auto; }

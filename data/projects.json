@@ -1,0 +1,165 @@
+[
+  {
+    "id": 1,
+    "title": "Aurora Studio",
+    "description": "Лендинг креативной студии с выразительной типографикой.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/aurora.svg"
+  },
+  {
+    "id": 2,
+    "title": "Green Leaf",
+    "description": "Экологичный лендинг магазина растений.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/green.svg"
+  },
+  {
+    "id": 3,
+    "title": "Travel Notes",
+    "description": "Страница вдохновения для путешествий.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 5,
+    "year": 2024,
+    "image": "images/projects/travel.svg"
+  },
+  {
+    "id": 4,
+    "title": "Bright Course",
+    "description": "Лендинг онлайн-курса с программой обучения.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2023,
+    "image": "images/projects/course.svg"
+  },
+  {
+    "id": 5,
+    "title": "Mellow Market",
+    "description": "Удобный каталог товаров для дома.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/market.svg"
+  },
+  {
+    "id": 6,
+    "title": "Daily Goods",
+    "description": "Магазин повседневных полезных вещей.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/goods.svg"
+  },
+  {
+    "id": 7,
+    "title": "Bloom Shop",
+    "description": "Витрина авторских букетов.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 5,
+    "year": 2024,
+    "image": "images/projects/bloom.svg"
+  },
+  {
+    "id": 8,
+    "title": "Coffee Corner",
+    "description": "Каталог кофейных зёрен и аксессуаров.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "JavaScript"
+    ],
+    "rating": 3,
+    "year": 2023,
+    "image": "images/projects/coffee.svg"
+  },
+  {
+    "id": 9,
+    "title": "Focus Timer",
+    "description": "Минималистичный таймер для продуктивной работы.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/focus.svg"
+  },
+  {
+    "id": 10,
+    "title": "Book Tracker",
+    "description": "Приложение для списка прочитанных книг.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/books.svg"
+  },
+  {
+    "id": 11,
+    "title": "Habit Garden",
+    "description": "Трекер привычек с наглядным прогрессом.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2024,
+    "image": "images/projects/habit.svg"
+  },
+  {
+    "id": 12,
+    "title": "Weather Card",
+    "description": "Компактный интерфейс погоды для города.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2023,
+    "image": "images/projects/weather.svg"
+  }
+]

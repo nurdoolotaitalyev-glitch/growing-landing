@@ -113,7 +113,7 @@ if (document.querySelector("#profile-name") !== null) {
 // =========================================================
 
 const developer = {
-    name: "Nur4ik",
+    name: "nur",
     position: "Веб-разработчик",
     age: 18,
     projectCount: 2,

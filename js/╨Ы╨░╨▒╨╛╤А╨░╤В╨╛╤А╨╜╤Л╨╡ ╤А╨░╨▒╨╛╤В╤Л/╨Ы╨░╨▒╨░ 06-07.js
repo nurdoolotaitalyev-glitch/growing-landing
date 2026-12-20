@@ -8,7 +8,7 @@ if (document.querySelector("#profile-name") !== null) {
     // =====================================================
 
     // Данные о себе. ЗАМЕНИ значения на свои!
-    const fullName = "Nur4ik";                 // string — имя
+    const fullName = "nur";                 // string — имя
     const profession = "Веб-разработчик";     // string — профессия
     const city = "Бишкек";                    // string — город
     const description = "Изучаю HTML, CSS и JavaScript. Делаю адаптивные сайты и постепенно превращаю Growing Landing в живое портфолио.";
