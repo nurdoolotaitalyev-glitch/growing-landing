@@ -6,7 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -16,7 +16,7 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="about.html">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="about.html">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#blog">Blog</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle"
                 aria-label="Переключить на тёмную тему" aria-pressed="false">☾
@@ -100,7 +100,11 @@
                 <div><p class="section-label">02 / Чем занимаюсь</p>
                     <h2>Что я могу <em>создать.</em></h2></div>
                 <p class="section-intro">Карточки услуг создаёт JavaScript из массива <code>developer.services</code>.</p></div>
-            <div class="cards" id="services-list"></div>
+            <div class="content-state">
+                <p class="content-status" id="services-status" role="status" hidden></p>
+                <button type="button" class="button button-outline retry-button" id="services-retry" hidden>Повторить</button>
+            </div>
+            <div class="cards" id="services-list" hidden></div>
         </div>
     </section>
 
@@ -108,31 +112,38 @@
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Избранные <em>проекты.</em></h2></div>
-            <p class="section-intro">12 учебных работ. Введите запрос, выберите категорию и технологию — фильтры работают вместе.</p></div>
-        <div class="search-row">
-            <div class="search-field">
-                <label for="project-search">Поиск по названию, описанию и технологиям</label>
-                <div class="search-box">
-                    <input type="search" id="project-search" placeholder="Например: React или лендинг" autocomplete="off">
-                    <button type="button" class="button button-outline" id="search-clear">Очистить</button>
+            <p class="section-intro"><span id="projects-total">12</span> учебных работ. Введите запрос, выберите категорию и технологию — фильтры работают вместе.</p></div>
+        <div class="content-state">
+            <p class="content-status" id="projects-status" role="status" hidden></p>
+            <button type="button" class="button button-outline retry-button" id="projects-retry" hidden>Повторить</button>
+        </div>
+        <div id="projects-content" hidden>
+            <div class="search-row">
+                <div class="search-field">
+                    <label for="project-search">Поиск по названию, описанию и технологиям</label>
+                    <div class="search-box">
+                        <input type="search" id="project-search" placeholder="Например: React или лендинг" autocomplete="off">
+                        <button type="button" class="button button-outline" id="search-clear">Очистить</button>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="portfolio-controls" aria-label="Фильтры проектов">
-            <div class="portfolio-filters" id="project-filters">
-                <button type="button" class="category active" data-category="all">Все</button>
-                <button type="button" class="category" data-category="landing">Лендинги</button>
-                <button type="button" class="category" data-category="shop">Магазины</button>
-                <button type="button" class="category" data-category="app">Приложения</button>
+            <div class="portfolio-controls" aria-label="Фильтры проектов">
+                <div class="portfolio-filters" id="project-filters">
+                    <button type="button" class="category active" data-category="all">Все</button>
+                    <button type="button" class="category" data-category="landing">Лендинги</button>
+                    <button type="button" class="category" data-category="shop">Магазины</button>
+                    <button type="button" class="category" data-category="app">Приложения</button>
+                    <button type="button" class="favorites-toggle" id="favorites-toggle" aria-pressed="false">♥ Избранное (<span id="favorites-count">0</span>)</button>
+                </div>
+                <div class="portfolio-selects">
+                    <label>Технология <select id="tech"><option value="all">Все технологии</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>React</option></select></label>
+                    <label>Сортировка <select id="sort"><option value="default">Исходный порядок</option><option value="title-asc">Название A–Z</option><option value="title-desc">Название Z–A</option><option value="rating">Сначала высокий рейтинг</option><option value="year">Сначала новые</option></select></label>
+                </div>
             </div>
-            <div class="portfolio-selects">
-                <label>Технология <select id="tech"><option value="all">Все технологии</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>React</option></select></label>
-                <label>Сортировка <select id="sort"><option value="default">Исходный порядок</option><option value="title-asc">Название A–Z</option><option value="title-desc">Название Z–A</option><option value="rating">Сначала высокий рейтинг</option><option value="year">Сначала новые</option></select></label>
-            </div>
+            <p class="projects-count" id="count" aria-live="polite"></p>
+            <div class="projects-grid" id="projects-list"></div>
+            <div class="portfolio-actions"><p id="empty-state" class="empty-state hidden" role="status">По выбранным условиям проектов нет. Измените запрос или фильтры.</p><button type="button" class="button button-outline" id="show-more">Показать ещё</button></div>
         </div>
-        <p class="projects-count" id="count" aria-live="polite"></p>
-        <div class="projects-grid" id="projects-list"></div>
-        <div class="portfolio-actions"><p id="empty-state" class="empty-state hidden" role="status">По выбранным условиям проектов нет. Измените запрос или фильтры.</p><button type="button" class="button button-outline" id="show-more">Показать ещё</button></div>
     </section>
 
     <section class="section section-soft" id="statistics">
@@ -187,20 +198,26 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Листайте отзывы кнопками «Назад» и «Вперёд».</p></div>
-            <div class="review-card" id="review-card">
-                <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
-                <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
-                    работа!»
-                </blockquote>
-                <div class="review-person"><span class="review-avatar" aria-hidden="true">АМ</span>
-                    <div><strong id="review-author">Алина М.</strong><span
-                            id="review-role">Учебный отзыв (вымышленный)</span></div>
-                </div>
+            <div class="content-state">
+                <p class="content-status" id="reviews-status" role="status" hidden></p>
+                <button type="button" class="button button-outline retry-button" id="reviews-retry" hidden>Повторить</button>
             </div>
-            <div class="review-controls"><span id="review-counter">01 / 03</span>
-                <div>
-                    <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
-                    <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
+            <div class="reviews-slider" id="reviews-content" hidden>
+                <div class="review-card" id="review-card">
+                    <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
+                    <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
+                        работа!»
+                    </blockquote>
+                    <div class="review-person"><span class="review-avatar" aria-hidden="true">АМ</span>
+                        <div><strong id="review-author">Алина М.</strong><span
+                                id="review-role">Учебный отзыв (вымышленный)</span></div>
+                    </div>
+                </div>
+                <div class="review-controls"><span id="review-counter">01 / 03</span>
+                    <div>
+                        <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
+                        <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -221,9 +238,37 @@
         </div>
     </section>
 
+    <section class="section container" id="blog">
+        <div class="section-heading">
+            <div><p class="section-label">08 / Blog</p>
+                <h2>Читайте <em>Blog.</em></h2></div>
+            <p class="section-intro">Публикации, авторы и комментарии загружаются из внешнего REST API JSONPlaceholder.</p></div>
+        <div class="content-state">
+            <p class="content-status" id="blog-status" role="status" hidden></p>
+            <button type="button" class="button button-outline retry-button" id="blog-retry" hidden>Повторить</button>
+        </div>
+        <div id="blog-content" hidden>
+            <div class="blog-controls">
+                <div class="search-field">
+                    <label for="blog-search">Поиск по заголовку</label>
+                    <input type="search" id="blog-search" placeholder="Например: qui" autocomplete="off">
+                </div>
+                <label class="blog-author-filter">Автор
+                    <select id="blog-author" aria-label="Автор"><option value="all">Все авторы</option></select>
+                </label>
+            </div>
+            <p class="projects-count" id="blog-count" aria-live="polite"></p>
+            <div class="blog-grid" id="blog-list"></div>
+            <div class="portfolio-actions">
+                <p id="blog-empty" class="empty-state" role="status" hidden>По вашему запросу публикаций нет. Измените поиск или автора.</p>
+                <button type="button" class="button button-outline" id="blog-more">Показать ещё</button>
+            </div>
+        </div>
+    </section>
+
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
-            <div><p class="section-label">08 / Контакты</p>
+            <div><p class="section-label">09 / Контакты</p>
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
                 <p>Заполните форму: данные проверяются в браузере (RegExp, маска телефона) и обрабатываются локально — без сервера.</p><a href="mailto:hello@example.com" class="contact-email">hello@example.com
                     ↗</a></div>
@@ -263,15 +308,17 @@
                 </label>
                 <small class="field-error" id="agreement-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
-                <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+                <div id="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span><span id="status-text"></span>
+                </div>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗</button>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · Загрузок в этой вкладке: <b id="visits-count">0</b></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>

@@ -15,32 +15,94 @@
 
 ```text
 Growing_Landing_Lab6/
-├── index.html          # Главная страница
-├── about.html          # Страница «Обо мне» (лаб. 6–8)
+├── index.html          # Главная страница (подключает js/main.js как ES-модуль)
+├── about.html          # Страница «Обо мне»
+├── api-demo.html       # Лаб. 15: проверка GET/POST/PUT/PATCH/DELETE
 ├── css/
-│   └── styles.css      # Стили сайта, адаптивность, тёмная тема
-├── images/
-│   └── projects/       # SVG-иллюстрации для карточек портфолио (лаб. 12)
+│   └── styles.css      # Стили, адаптивность, тёмная тема, Blog, состояния
+├── data/
+│   ├── projects.json   # 12 проектов (лаб. 15)
+│   ├── services.json   # 4 услуги
+│   └── reviews.json    # 3 отзыва
+├── docs/               # Скриншоты для README
+├── images/projects/    # SVG-иллюстрации проектов
 ├── js/
-│   ├── script.js       # Весь JavaScript проекта (лаб. 6–13)
-│   └── Лабораторные работы/   # Учебные копии кода по каждой лабораторной (в т.ч. «Лаба 13.js»)
-└── README.md           # Описание проекта и задания
+│   ├── main.js         # Единственная точка входа
+│   ├── api.js          # requestJSON() и loadJSON()
+│   ├── content.js      # Promise.all, состояния Loading/Error/Empty, Retry
+│   ├── projects.js     # Портфолио: фильтры, поиск, избранное
+│   ├── services.js     # Карточки услуг
+│   ├── reviews.js      # Слайдер отзывов
+│   ├── blog.js         # Blog из JSONPlaceholder
+│   ├── api-demo.js     # Учебные HTTP-методы (только api-demo.html)
+│   ├── theme.js, faq.js, form.js, greeting.js, about.js, profile.js
+│   ├── storage.js, dom.js, utils.js
+│   └── Лабораторные работы/   # Учебные копии кода по лабораторным
+├── storage-test/       # Тестовая страница LocalStorage (лаб. 14)
+└── README.md
 ```
 
 ## Что объединено в этом проекте
 
-Все лабораторные работы собраны в один проект на базе Lab6. Один `js/script.js` подключён к обеим страницам, каждый блок сам проверяет, есть ли нужные элементы.
+Все лабораторные работы собраны в один проект на базе Lab6. Обе страницы подключают один модуль `js/main.js`; каждый модуль сам проверяет, есть ли нужные ему элементы.
 
 | Лаб. | Что реализовано | Где |
 |---|---|---|
-| **6–7** | Профиль, статистика, строки, `typeof`, диагностика типов | `about.html`, часть 1 в `script.js` |
+| **6–7** | Профиль, статистика, строки, `typeof`, диагностика типов | `about.html`, `js/about.js` |
 | **8** | Условия `if / switch / && \|\| !`, объект `developer`, контакты | `about.html` (блок «Условия»), главная (имя, город, email) |
 | **9** | Массивы навыков и услуг, циклы, карточки услуг через DOM | главная: «Обо мне» и «Услуги» |
-| **10** | Функции: `renderSkills`, `renderServices`, `createServiceCard` | часть 3 в `script.js` |
+| **10** | Функции: `renderSkills`, `renderServices`, `createServiceCard` | `js/profile.js`, `js/services.js` |
 | **11** | Тёмная тема, FAQ-аккордеон, слайдер отзывов | обе страницы / главная |
 | **12** | Динамическое портфолио: фильтры, сортировка, «Показать ещё» | главная: «Проекты» |
-| **13** | Поиск по проектам, форма обратной связи, RegExp-валидация, маска телефона, кнопки «Заказать», Git и GitHub | главная: «Проекты», «Услуги», «Контакты»; часть 6–7 в `script.js` |
+| **13** | Поиск по проектам, форма обратной связи, RegExp-валидация, маска телефона, кнопки «Заказать», Git и GitHub | главная: «Проекты», «Услуги», «Контакты»; `js/projects.js`, `js/form.js` |
+| **14** | JSON, LocalStorage и SessionStorage, избранное, автослайдер, Debounce, Promise, async/await, состояния формы | `js/storage.js`, `js/form.js`, `storage-test/` |
+| **15** | Fetch API, JSON-файлы, Promise.all, состояния и Retry, JSONPlaceholder, Blog, ES Modules, GitHub Pages | `data/`, `js/*.js`, `api-demo.html` |
 
+
+## Лабораторная №14: как проверить
+
+- Тема, фильтры, черновик сообщения и избранное сохраняются после F5.
+- Отзывы меняются каждые 5 секунд; при наведении автопрокрутка останавливается.
+- Поиск обновляется через 300 мс после окончания ввода.
+- Форма имитирует отправку 2 секунды: ~70% успех, ~30% ошибка (сервера нет).
+- В консоли: `testSendForm(true)` и `testSendForm(false)`.
+- Тест `clear()`: откройте папку `storage-test` отдельно на другом порту, например `python -m http.server 5501 -d storage-test`.
+
+## Лабораторная №15: Fetch API, ES Modules и GitHub Pages
+
+**Публичная ссылка:** https://nurdoolotaitalyev-glitch.github.io/growing-landing/
+
+![Главная страница](docs/screenshot-home.png)
+
+![Раздел Blog](docs/screenshot-blog.png)
+
+### Технологии
+
+HTML5, CSS3, Vanilla JavaScript (ES Modules, Fetch API, Promise, async/await). Без сторонних библиотек, без `innerHTML` для карточек, без собственного backend.
+
+### Функционал
+
+- Проекты, услуги и отзывы загружаются из `data/*.json` через `Promise.all`.
+- У каждого раздела есть состояния Loading, Error, Empty, Success и кнопка «Повторить».
+- Раздел **Blog**: публикации и авторы из JSONPlaceholder, поиск по заголовку, фильтр по автору, «Показать ещё» по 6 записей, комментарии по кнопке «Читать подробнее».
+- `api-demo.html` — проверка методов GET, POST, PUT, PATCH, DELETE (изменения только имитируются).
+- Сохранён весь функционал лабораторных 1–14: тема, фильтры, поиск с Debounce, избранное, слайдер, форма с валидацией и состояниями.
+
+### Запуск через Live Server
+
+1. Откройте папку проекта в VS Code и установите расширение **Live Server**.
+2. Нажмите правой кнопкой на `index.html` → **Open with Live Server**.
+3. Не открывайте файл двойным щелчком: ES Modules и `fetch` не работают через `file://`.
+
+Другой вариант: `python -m http.server 5500`, затем откройте `http://localhost:5500`.
+
+### Как проверить ошибку и Retry
+
+В DevTools → Network включите **Offline** или временно измените имя файла в `loadJSON("reviews.json")`, обновите страницу — появится ошибка и кнопка «Повторить». Для Empty временно замените содержимое `data/services.json` на `[]`.
+
+### GitHub Pages
+
+Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save. Все пути относительные, поэтому сайт работает и в подпапке `/growing-landing/`.
 
 ## Что ты уже изучил на лекциях №1–5
 
